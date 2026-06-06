@@ -141,6 +141,11 @@ services:
       - flowsint_network
 
   app:
+    build:
+      context: ./flowsint-app
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=
     # Frontend bundle uses same-origin relative URLs; nginx inside the image
     # proxies /api/ to the "api" service. No VITE_API_URL needed.
     image: ghcr.io/reconurge/flowsint-app:${FLOWSINT_VERSION:-latest}
